@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style & Classe — Chemises pour Homme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#221D17;
+    --ivory:#F4ECDD;
+    --ivory-2:#EBE0CB;
+    --brass:#B8863B;
+    --brass-dark:#8C6428;
+    --rust:#9C4A2C;
+    --green:#4B5A3A;
+    --card:#FFFDF8;
+    --line: rgba(34,29,23,0.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{ font-family:'Fraunces', serif; }
+
+  /* ---------- Header ---------- */
+  header{
+    padding: 28px 6vw 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:0.5px;
+  }
+  .brand span{ color:var(--rust); }
+  nav a{
+    color:var(--ink);
+    text-decoration:none;
+    font-size:14px;
+    margin-left:24px;
+    font-weight:500;
+    opacity:0.8;
+  }
+  nav a:hover{ opacity:1; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 64px 6vw 56px;
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:48px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(34px,4.5vw,56px);
+    line-height:1.05;
+    font-weight:600;
+    margin:0 0 20px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--rust);
+  }
+  .hero p{
+    font-size:17px;
+    line-height:1.6;
+    color:rgba(34,29,23,0.75);
+    max-width:460px;
+    margin:0 0 28px;
+  }
+  .hero-badges{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:32px;
+  }
+  .pill{
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:8px 16px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:500;
+  }
+  .btn-primary{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--green);
+    color:#fff;
+    font-weight:600;
+    font-size:15px;
+    padding:16px 28px;
+    border-radius:8px;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+  }
+  .btn-primary svg{ width:20px; height:20px; fill:#fff; }
+
+  /* Hero visual: hanging tag illustration */
+  .hero-visual{
+    position:relative;
+    height:420px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+  }
+  .tag{
+    background:var(--card);
+    width:230px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    padding:26px 22px 22px;
+    text-align:center;
+    position:relative;
+    box-shadow:0 18px 40px rgba(34,29,23,0.10);
+  }
+  .tag::before{
+    content:'';
+    position:absolute;
+    top:-14px; left:50%;
+    transform:translateX(-50%);
+    width:10px; height:10px;
+    border-radius:50%;
+    background:var(--ivory);
+    border:2px solid var(--brass-dark);
+  }
+  .tag .swatch{
+    height:120px;
+    border-radius:6px;
+    margin-bottom:16px;
+    background:repeating-linear-gradient(45deg, #C97B4A, #C97B4A 10px, #B8683A 10px, #B8683A 20px);
+  }
+  .tag .price{
+    font-family:'Fraunces',serif;
+    font-size:28px;
+    font-weight:600;
+    color:var(--rust);
+  }
+  .tag .label{
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:rgba(34,29,23,0.5);
+    margin-top:4px;
+  }
+  .tag.tag-2{
+    position:absolute;
+    top:180px; left:20px;
+    transform:rotate(-6deg);
+    width:170px;
+    z-index:1;
+  }
+  .tag.tag-1{
+    transform:rotate(4deg);
+    z-index:2;
+  }
+  .tag.tag-2 .swatch{
+    height:90px;
+    background:repeating-linear-gradient(45deg, #4B5A3A, #4B5A3A 10px, #3D4A2F 10px, #3D4A2F 20px);
+  }
+
+  /* ---------- Section titles ---------- */
+  .section{ padding:56px 6vw; }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:32px;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .section-head h2{
+    font-size:30px;
+    font-weight:600;
+    margin:0;
+  }
+  .section-head p{
+    font-size:14px;
+    color:rgba(34,29,23,0.6);
+    margin:0;
+  }
+
+  /* ---------- Product grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:24px;
+  }
+  .product{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+  .product-img{
+    height:220px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:rgba(255,255,255,0.85);
+    font-size:12px;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+  .product-img span{
+    background:rgba(0,0,0,0.25);
+    padding:6px 12px;
+    border-radius:999px;
+  }
+  .product-body{
+    padding:18px 18px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    flex:1;
+  }
+  .product-name{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    font-weight:600;
+    margin:0;
+  }
+  .product-price{
+    color:var(--rust);
+    font-weight:600;
+    font-size:15px;
+  }
+  .field-row{
+    display:flex;
+    gap:8px;
+  }
+  .field{
+    flex:1;
+  }
+  .field label{
+    display:block;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    color:rgba(34,29,23,0.55);
+    margin-bottom:6px;
+  }
+  select{
+    width:100%;
+    padding:9px 10px;
+    border-radius:6px;
+    border:1px solid var(--line);
+    background:#fff;
+    font-size:14px;
+    font-family:inherit;
+    color:var(--ink);
+  }
+  .qty-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .qty-btn{
+    width:32px; height:32px;
+    border-radius:6px;
+    border:1px solid var(--line);
+    background:#fff;
+    font-size:16px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .qty-val{ font-weight:600; min-width:20px; text-align:center; }
+
+  .order-btn{
+    margin-top:4px;
+    width:100%;
+    background:var(--ink);
+    color:#fff;
+    border:none;
+    padding:12px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+  .order-btn:hover{ background:#3a3225; }
+  .order-btn svg{ width:17px;height:17px; fill:#fff; }
+
+  /* ---------- Why us ---------- */
+  .why{ background:var(--ivory-2); }
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:28px;
+  }
+  .why-item{ }
+  .why-item .num{
+    font-family:'Fraunces',serif;
+    font-size:14px;
+    color:var(--brass-dark);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .why-item h3{
+    font-size:18px;
+    margin:0 0 8px;
+    font-weight:600;
+  }
+  .why-item p{
+    font-size:14px;
+    line-height:1.6;
+    color:rgba(34,29,23,0.7);
+    margin:0;
+  }
+
+  /* ---------- Location ---------- */
+  .location{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+  }
+  .location-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:28px;
+  }
+  .location-card h3{ margin:0 0 14px; font-size:20px; }
+  .location-card p{ font-size:14px; line-height:1.7; color:rgba(34,29,23,0.75); margin:0 0 6px;}
+  .map-placeholder{
+    height:260px;
+    border-radius:12px;
+    background:
+      linear-gradient(135deg, rgba(75,90,58,0.12), rgba(184,134,59,0.15)),
+      repeating-linear-gradient(0deg, transparent, transparent 24px, rgba(34,29,23,0.05) 25px),
+      repeating-linear-gradient(90deg, transparent, transparent 24px, rgba(34,29,23,0.05) 25px);
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:rgba(34,29,23,0.55);
+    font-size:13px;
+    text-align:center;
+    padding:20px;
+  }
+
+  /* ---------- Footer / final CTA ---------- */
+  footer{
+    background:var(--ink);
+    color:var(--ivory);
+    padding:48px 6vw 32px;
+    text-align:center;
+  }
+  footer h2{
+    font-size:26px;
+    margin:0 0 12px;
+    font-weight:600;
+  }
+  footer p{
+    opacity:0.7;
+    font-size:14px;
+    margin:0 0 24px;
+  }
+  .foot-bottom{
+    margin-top:36px;
+    padding-top:20px;
+    border-top:1px solid rgba(244,236,221,0.15);
+    font-size:12px;
+    opacity:0.55;
+  }
+
+  /* ---------- Floating WhatsApp button ---------- */
+  .float-wa{
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    background:var(--green);
+    color:#fff;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    box-shadow:0 10px 26px rgba(34,29,23,0.28);
+    z-index:50;
+  }
+  .float-wa svg{ width:28px;height:28px; fill:#fff; }
+
+  @media (max-width:820px){
+    .hero{ grid-template-columns:1fr; }
+    .hero-visual{ height:280px; margin-top:12px; }
+    .location{ grid-template-columns:1fr; }
+    nav{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Style<span>&</span>Classe</div>
+  <nav>
+    <a href="#catalogue">Catalogue</a>
+    <a href="#pourquoi">Pourquoi nous</a>
+    <a href="#localisation">Nous trouver</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Le style n'a jamais<br>été aussi <em>simple</em></h1>
+    <p>Des chemises élégantes en semi-coton, pensées pour le bureau comme pour la soirée. Choisissez votre modèle, votre taille, et recevez votre commande directement — sans quitter WhatsApp.</p>
+    <div class="hero-badges">
+      <div class="pill">✔ Semi-coton, léger et facile à repasser</div>
+      <div class="pill">✔ Tailles M · L · XL</div>
+      <div class="pill">✔ Livraison à 1 000 F</div>
+    </div>
+    <a class="btn-primary" id="hero-cta" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32"><path d="M16.001 3C9.096 3 3.5 8.596 3.5 15.501c0 2.316.63 4.487 1.727 6.35L3 29l7.328-2.183a12.44 12.44 0 0 0 5.673 1.374h.005c6.905 0 12.5-5.596 12.5-12.501C28.506 8.596 22.906 3 16.001 3zm0 22.72a10.2 10.2 0 0 1-5.199-1.423l-.373-.222-3.879 1.156 1.036-3.784-.243-.388a10.19 10.19 0 0 1-1.564-5.442c0-5.633 4.587-10.219 10.226-10.219 2.732 0 5.3 1.064 7.231 2.997a10.15 10.15 0 0 1 2.99 7.226c0 5.634-4.586 10.219-10.225 10.219zm5.605-7.653c-.307-.153-1.816-.897-2.098-1-.281-.102-.486-.153-.69.154-.204.307-.792 1-.972 1.204-.179.205-.358.23-.665.077-.307-.154-1.294-.478-2.464-1.526-.911-.813-1.526-1.816-1.705-2.123-.179-.307-.019-.473.135-.626.138-.138.307-.358.46-.537.153-.18.204-.307.307-.512.102-.205.05-.384-.026-.537-.077-.154-.69-1.665-.946-2.28-.249-.6-.502-.518-.69-.528-.179-.008-.384-.01-.588-.01a1.128 1.128 0 0 0-.818.384c-.281.307-1.073 1.05-1.073 2.56s1.099 2.97 1.252 3.176c.153.205 2.163 3.303 5.244 4.632.733.317 1.305.506 1.75.647.735.234 1.404.201 1.933.122.59-.088 1.816-.742 2.072-1.46.256-.716.256-1.33.179-1.459-.076-.128-.281-.205-.588-.358z"/></svg>
+      Commander sur WhatsApp
+    </a>
+  </div>
+  <div class="hero-visual">
+    <div class="tag tag-1">
+      <div class="swatch"></div>
+      <div class="price">5 000 F</div>
+      <div class="label">Prix unique</div>
+    </div>
+    <div class="tag tag-2">
+      <div class="swatch"></div>
+      <div class="price">M · L · XL</div>
+      <div class="label">Toutes tailles</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="catalogue">
+  <div class="section-head">
+    <h2>Le catalogue</h2>
+    <p>Photos provisoires — seront remplacées par les vôtres.</p>
+  </div>
+  <div class="grid" id="product-grid"></div>
+</section>
+
+<section class="section why" id="pourquoi">
+  <div class="section-head">
+    <h2>Pourquoi nos chemises</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="num">Matière</div>
+      <h3>Semi-coton de qualité</h3>
+      <p>Légères, agréables à porter, faciles à repasser — pensées pour tenir toute la journée.</p>
+    </div>
+    <div class="why-item">
+      <div class="num">Tailles</div>
+      <h3>M, L et XL</h3>
+      <p>Que vous soyez plutôt mince ou costaud, il y a une coupe pour vous.</p>
+    </div>
+    <div class="why-item">
+      <div class="num">Prix</div>
+      <h3>5 000 F la pièce</h3>
+      <p>Prix unique, sans surprise. Livraison partout pour 1 000 F seulement.</p>
+    </div>
+    <div class="why-item">
+      <div class="num">Commande</div>
+      <h3>Tout se passe sur WhatsApp</h3>
+      <p>Choisissez, cliquez, et votre commande arrive déjà rédigée dans WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section location" id="localisation">
+  <div class="location-card">
+    <h3>Nous trouver</h3>
+    <p>📍 Situés juste au Carrefour.</p>
+    <p>🛵 Livraison disponible partout à Yaoundé pour 1 000 F.</p>
+    <p>💬 Pour toute question, écrivez-nous directement sur WhatsApp.</p>
+  </div>
+  <div class="map-placeholder">Carte à insérer ici<br>(capture Google Maps ou position exacte du point de vente)</div>
+</section>
+
+<footer>
+  <h2>Prêt à changer de look ?</h2>
+  <p>Les stocks partent vite — choisissez votre modèle et commandez en une minute.</p>
+  <a class="btn-primary" id="footer-cta" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32"><path d="M16.001 3C9.096 3 3.5 8.596 3.5 15.501c0 2.316.63 4.487 1.727 6.35L3 29l7.328-2.183a12.44 12.44 0 0 0 5.673 1.374h.005c6.905 0 12.5-5.596 12.5-12.501C28.506 8.596 22.906 3 16.001 3zm0 22.72a10.2 10.2 0 0 1-5.199-1.423l-.373-.222-3.879 1.156 1.036-3.784-.243-.388a10.19 10.19 0 0 1-1.564-5.442c0-5.633 4.587-10.219 10.226-10.219 2.732 0 5.3 1.064 7.231 2.997a10.15 10.15 0 0 1 2.99 7.226c0 5.634-4.586 10.219-10.225 10.219zm5.605-7.653c-.307-.153-1.816-.897-2.098-1-.281-.102-.486-.153-.69.154-.204.307-.792 1-.972 1.204-.179.205-.358.23-.665.077-.307-.154-1.294-.478-2.464-1.526-.911-.813-1.526-1.816-1.705-2.123-.179-.307-.019-.473.135-.626.138-.138.307-.358.46-.537.153-.18.204-.307.307-.512.102-.205.05-.384-.026-.537-.077-.154-.69-1.665-.946-2.28-.249-.6-.502-.518-.69-.528-.179-.008-.384-.01-.588-.01a1.128 1.128 0 0 0-.818.384c-.281.307-1.073 1.05-1.073 2.56s1.099 2.97 1.252 3.176c.153.205 2.163 3.303 5.244 4.632.733.317 1.305.506 1.75.647.735.234 1.404.201 1.933.122.59-.088 1.816-.742 2.072-1.46.256-.716.256-1.33.179-1.459-.076-.128-.281-.205-.588-.358z"/></svg>
+    Écrire sur WhatsApp
+  </a>
+  <div class="foot-bottom">Style &amp; Classe — Yaoundé, Carrefour · Site conçu pour la vente directe sur WhatsApp</div>
+</footer>
+
+<a class="float-wa" id="float-cta" href="#" target="_blank" rel="noopener" aria-label="Commander sur WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16.001 3C9.096 3 3.5 8.596 3.5 15.501c0 2.316.63 4.487 1.727 6.35L3 29l7.328-2.183a12.44 12.44 0 0 0 5.673 1.374h.005c6.905 0 12.5-5.596 12.5-12.501C28.506 8.596 22.906 3 16.001 3zm0 22.72a10.2 10.2 0 0 1-5.199-1.423l-.373-.222-3.879 1.156 1.036-3.784-.243-.388a10.19 10.19 0 0 1-1.564-5.442c0-5.633 4.587-10.219 10.226-10.219 2.732 0 5.3 1.064 7.231 2.997a10.15 10.15 0 0 1 2.99 7.226c0 5.634-4.586 10.219-10.225 10.219zm5.605-7.653c-.307-.153-1.816-.897-2.098-1-.281-.102-.486-.153-.69.154-.204.307-.792 1-.972 1.204-.179.205-.358.23-.665.077-.307-.154-1.294-.478-2.464-1.526-.911-.813-1.526-1.816-1.705-2.123-.179-.307-.019-.473.135-.626.138-.138.307-.358.46-.537.153-.18.204-.307.307-.512.102-.205.05-.384-.026-.537-.077-.154-.69-1.665-.946-2.28-.249-.6-.502-.518-.69-.528-.179-.008-.384-.01-.588-.01a1.128 1.128 0 0 0-.818.384c-.281.307-1.073 1.05-1.073 2.56s1.099 2.97 1.252 3.176c.153.205 2.163 3.303 5.244 4.632.733.317 1.305.506 1.75.647.735.234 1.404.201 1.933.122.59-.088 1.816-.742 2.072-1.46.256-.716.256-1.33.179-1.459-.076-.128-.281-.205-.588-.358z"/></svg>
+</a>
+
+<script>
+/* ====== CONFIGURATION ====== */
+// ⚠️ Remplacez ce numéro par le numéro WhatsApp officiel de la boutique
+// Format international sans le "+" ni espaces, ex: 2376XXXXXXXX
+const WHATSAPP_NUMBER = "2376XXXXXXXX";
+
+const PRODUCTS = [
+  { id:'p1', name:'Chemise Motif Carreaux', color1:'#C97B4A', color2:'#B8683A' },
+  { id:'p2', name:'Chemise Unie Bleu Nuit', color1:'#3E5266', color2:'#2E3E4E' },
+  { id:'p3', name:'Chemise Rayures Classiques', color1:'#4B5A3A', color2:'#3D4A2F' },
+  { id:'p4', name:'Chemise Motif Floral Discret', color1:'#8C6428', color2:'#6E4F1E' },
+  { id:'p5', name:'Chemise Unie Bordeaux', color1:'#7A3B32', color2:'#5E2C25' },
+  { id:'p6', name:'Chemise Motif Géométrique', color1:'#9C4A2C', color2:'#7A3A22' },
+];
+
+const grid = document.getElementById('product-grid');
+
+PRODUCTS.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'product';
+  card.innerHTML = `
+    <div class="product-img" style="background:repeating-linear-gradient(45deg, ${p.color1}, ${p.color1} 10px, ${p.color2} 10px, ${p.color2} 20px);">
+      <span>Photo à venir</span>
+    </div>
+    <div class="product-body">
+      <p class="product-name">${p.name}</p>
+      <p class="product-price">5 000 F</p>
+      <div class="field-row">
+        <div class="field">
+          <label>Taille</label>
+          <select class="size-select">
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Quantité</label>
+          <div class="qty-row">
+            <button class="qty-btn" data-action="minus">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-btn" data-action="plus">+</button>
+          </div>
+        </div>
+      </div>
+      <button class="order-btn" data-name="${p.name}">
+        <svg viewBox="0 0 32 32"><path d="M16.001 3C9.096 3 3.5 8.596 3.5 15.501c0 2.316.63 4.487 1.727 6.35L3 29l7.328-2.183a12.44 12.44 0 0 0 5.673 1.374h.005c6.905 0 12.5-5.596 12.5-12.501C28.506 8.596 22.906 3 16.001 3zm0 22.72a10.2 10.2 0 0 1-5.199-1.423l-.373-.222-3.879 1.156 1.036-3.784-.243-.388a10.19 10.19 0 0 1-1.564-5.442c0-5.633 4.587-10.219 10.226-10.219 2.732 0 5.3 1.064 7.231 2.997a10.15 10.15 0 0 1 2.99 7.226c0 5.634-4.586 10.219-10.225 10.219zm5.605-7.653c-.307-.153-1.816-.897-2.098-1-.281-.102-.486-.153-.69.154-.204.307-.792 1-.972 1.204-.179.205-.358.23-.665.077-.307-.154-1.294-.478-2.464-1.526-.911-.813-1.526-1.816-1.705-2.123-.179-.307-.019-.473.135-.626.138-.138.307-.358.46-.537.153-.18.204-.307.307-.512.102-.205.05-.384-.026-.537-.077-.154-.69-1.665-.946-2.28-.249-.6-.502-.518-.69-.528-.179-.008-.384-.01-.588-.01a1.128 1.128 0 0 0-.818.384c-.281.307-1.073 1.05-1.073 2.56s1.099 2.97 1.252 3.176c.153.205 2.163 3.303 5.244 4.632.733.317 1.305.506 1.75.647.735.234 1.404.201 1.933.122.59-.088 1.816-.742 2.072-1.46.256-.716.256-1.33.179-1.459-.076-.128-.281-.205-.588-.358z"/></svg>
+        Commander sur WhatsApp
+      </button>
+    </div>
+  `;
+
+  const qtyVal = card.querySelector('.qty-val');
+  card.querySelectorAll('.qty-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      let qty = parseInt(qtyVal.textContent, 10);
+      if (btn.dataset.action === 'plus') qty++;
+      else if (qty > 1) qty--;
+      qtyVal.textContent = qty;
+    });
+  });
+
+  card.querySelector('.order-btn').addEventListener('click', () => {
+    const size = card.querySelector('.size-select').value;
+    const qty = qtyVal.textContent;
+    const total = parseInt(qty, 10) * 5000;
+    const message = `Bonjour, je souhaite commander :\n\n👔 ${p.name}\nTaille : ${size}\nQuantité : ${qty}\nPrix : ${total} F (+ 1 000 F livraison)\n\nMerci de me confirmer la disponibilité.`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  });
+
+  grid.appendChild(card);
+});
+
+/* Boutons génériques (hero, footer, flottant) */
+const genericMessage = "Bonjour, je viens de visiter votre catalogue en ligne et j'aimerais passer une commande.";
+const genericUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(genericMessage)}`;
+['hero-cta','footer-cta','float-cta'].forEach(id => {
+  document.getElementById(id).setAttribute('href', genericUrl);
+});
+</script>
+
+</body>
+</html>
